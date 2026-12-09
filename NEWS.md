@@ -1,5 +1,17 @@
 # News
 
+## 0.3.4 - 2026-12-09
+
+### Improvements
+
+  * Updated documents.
+    * GH-72
+    * Patch by onice.
+
+### Thanks
+
+  * onice
+
 ## 0.3.3 - 2026-06-10
 
 ### Improvements
