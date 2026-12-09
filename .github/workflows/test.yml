@@ -33,6 +33,10 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
+      - name: Set TZ for JRuby on macOS
+        # JRuby treats local times as UTC when TZ is unset and the system zone is UTC, so xmlschema emits "Z" instead of "+00:00": https://github.com/jruby/jruby/issues/9436
+        if: startsWith(matrix.ruby-version, 'jruby') && matrix.runs-on == 'macos-latest'
+        run: echo "TZ=Etc/UTC" >> "$GITHUB_ENV"
       - name: Test
         run: bundle exec rake test
 
