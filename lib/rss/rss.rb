@@ -25,7 +25,7 @@ class Time
             \s*\z/ix =~ date and (($5 and $8) or (!$5 and !$8))
           datetime = [$1.to_i, $2.to_i, $3.to_i, $4.to_i, $5.to_i, $6.to_i]
           usec = 0
-          usec = $7.to_f * 1000000 if $7
+          usec = Rational("0#{$7}") * 1000000 if $7
           zone = $8
           if zone
             off = zone_offset(zone, datetime[0])

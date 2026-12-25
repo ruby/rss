@@ -109,6 +109,12 @@ module RSS
                    '[ruby-core:70667] [Bug #11509]')
     end
 
+    def test_time_w3cdtf_parse_fraction
+      time = Time.w3cdtf("2015-09-05T01:25:48.000249Z")
+      assert_equal(Time.utc(2015, 9, 5, 1, 25, 48, 249), time)
+      assert_equal("2015-09-05T01:25:48.000249Z", time.w3cdtf)
+    end
+
     def test_20_empty_text
       title = "Blog entries"
       link = "http://blog.example.com/"
